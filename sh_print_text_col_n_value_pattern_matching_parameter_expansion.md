@@ -85,6 +85,87 @@ done
 
 ---
 
+Approach different from above in that it allows more than the first (leftmost) n column that are required.
+
+```sh
+#!/usr/bin/env sh
+set -euf
+
+line1="1111;2222;3333;4444;5555;6666;7777;8888;9999"
+line2="111;2222;33;444;555;6666;7777"
+line3="111;2222;;444;555555;6"
+line4="1111111111;22222222222;33;444;555555;66"
+line5=";;33;;;6;;88888"
+
+for line in "$line1" "$line2" "$line3" "$line4" "$line5"; do
+  col1="$line"
+  col1="${col1#}"
+  col1="${col1%%;*}"
+
+  col2="$line"
+  col2="${col2#*;}"
+  col2="${col2%%;*}"
+
+  col3="$line"
+  col3="${col3#*;*;}"
+  col3="${col3%%;*}"
+
+  col4="$line"
+  col4="${col4#*;*;*;}"
+  col4="${col4%%;*}"
+
+  col5="$line"
+  col5="${col5#*;*;*;*;}"
+  col5="${col5%%;*}"
+
+  col6="$line"
+  col6="${col6#*;*;*;*;*;}"
+  col6="${col6%%;*}"
+
+  printf '%s\n%s\n%s\n%s\n%s\n%s\n----\n' "$col1" "$col2" "$col3" "$col4" "$col5" "$col6"
+done
+```
+
+```
+1111
+2222
+3333
+4444
+5555
+6666
+----
+111
+2222
+33
+444
+555
+6666
+----
+111
+2222
+
+444
+555555
+6
+----
+1111111111
+22222222222
+33
+444
+555555
+66
+----
+
+
+33
+
+
+6
+----
+```
+
+---
+
 ```sh
 #!/usr/bin/env sh
 set -euf
