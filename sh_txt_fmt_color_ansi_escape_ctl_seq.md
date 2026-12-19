@@ -7,7 +7,7 @@ The control sequence for formatting text in \*nix terminal consists of:
     The _CSI_ for calling a function is made of one the byte `27 033 0x1b ESC` escape sequences and the
     character `[`.
 
-    Either - `\x1b[`, `\033[`, `\e[`.
+    Either - `\033[`, `\x1b[`, `\e[`.
 
 - _Set graphics mode_ (SGR) function
 
@@ -109,18 +109,18 @@ The control sequence for formatting text in \*nix terminal consists of:
 ## An example
 
 ```sh
-printf "\x1b[0;35m%s\x1b[0m" "Hello world"
+printf "\033[0;35m%s\033[0m" "Hello world"
 ```
 
 |         Token | Type                     | Action                                           |
 | ------------: | ------------------------ | ------------------------------------------------ |
-|       `\x1b[` | CSI                      | Introducing a control sequence                   |
+|       `\033[` | CSI                      | Introducing a control sequence                   |
 |           `0` | SGR function param. list | Resetting the formatting for following text      |
 |           `;` | SGR function param. list | Delimiter                                        |
 |          `35` | SGR function param. list | Setting the following text foreground to magenta |
 |           `m` | SGR function             | Function call                                    |
 | `Hello world` |                          |                                                  |
-|       `\x1b[` | CSI                      | Introducing a control sequence                   |
+|       `\033[` | CSI                      | Introducing a control sequence                   |
 |           `0` | SGR function param. list | Resetting the formatting for following text      |
 |           `m` | SGR function             | Function call                                    |
 
